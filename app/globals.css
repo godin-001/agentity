@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --passport-bg: #0a0a0f;
+  --passport-gold: #c9a84c;
+  --passport-green: #1a4a2e;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--passport-bg);
+  color: #e8e8e0;
+  font-family: 'Georgia', serif;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.holographic {
+  background: linear-gradient(
+    105deg,
+    transparent 40%, rgba(201,168,76,0.3) 45%,
+    rgba(201,168,76,0.5) 50%, rgba(201,168,76,0.3) 55%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+.stamp {
+  border: 3px solid;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+}
+
+.stamp-verified {
+  border-color: #c9a84c;
+  color: #c9a84c;
+}
+
+.stamp-synthesis {
+  border-color: #7c3aed;
+  color: #7c3aed;
+  transform: rotate(5deg);
+}
+
+.stamp-human {
+  border-color: #059669;
+  color: #059669;
+  transform: rotate(-12deg);
 }
